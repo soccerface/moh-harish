@@ -114,6 +114,7 @@
   .cal .w{display:block;font-size:12px;color:var(--muted);padding-bottom:4px}
   .event h3{margin:0 0 2px;font-size:18px;font-weight:700}
   .event .meta{font-size:15px;color:var(--muted)}
+  .event .ev-text{margin:2px 0 0;font-size:16px;white-space:pre-line}
 
   /* ---------- מתי לומדים ---------- */
   .days{display:grid;gap:14px;grid-template-columns:1fr 1fr}
@@ -419,7 +420,8 @@
         '<span class="m">' + d.toLocaleDateString("he-IL",{month:"long"}) + '</span>' +
         '<span class="d">' + d.getDate() + '</span>' +
         '<span class="w">' + d.toLocaleDateString("he-IL",{weekday:"long"}) + '</span></div>' +
-        '<div><h3>' + esc(e.title) + '</h3>' + (meta ? '<div class="meta">' + meta + '</div>' : '') + '</div></li>';
+        '<div><h3>' + esc(e.title) + '</h3>' + (meta ? '<div class="meta">' + meta + '</div>' : '') +
+        (e.text ? '<p class="ev-text">' + esc(e.text) + '</p>' : '') + '</div></li>';
     }).join("");
   }
 
